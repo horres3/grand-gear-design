@@ -1,25 +1,62 @@
 {
   "color": {
-    "palette": {
-      "black":     { "$type": "color", "$value": "#14171C" },
-      "white":     { "$type": "color", "$value": "#FFFFFF" },
-      "gray-100":  { "$type": "color", "$value": "#F2F3F5" },
-      "gray-500":  { "$type": "color", "$value": "#8A9099" },
-      "gray-900":  { "$type": "color", "$value": "#1F232A" },
-      "brand-500": { "$type": "color", "$value": "#FF6A00" },
-      "red-500":   { "$type": "color", "$value": "#E5383B" },
-      "green-500": { "$type": "color", "$value": "#2DB36F" }
+    "ui": {
+      "$description": "Палитра V4 «Green Night»: фон, панели, текст, акценты",
+      "bg":      { "$type": "color", "$value": "#070B09", "$description": "фон экранов, тёмный текст на акценте" },
+      "panel":   { "$type": "color", "$value": "#0F1612", "$description": "панели, земля на трассе, фон иконки" },
+      "track":   { "$type": "color", "$value": "#1D2A23", "$description": "дорога, неактивные кнопки, дорожка полосы" },
+      "text":    { "$type": "color", "$value": "#E6F4EC", "$description": "основной текст" },
+      "muted":   { "$type": "color", "$value": "#8DA698", "$description": "второстепенный текст, разметка" },
+      "accent":  { "$type": "color", "$value": "#5CF0A6", "$description": "акцент, активные кнопки" },
+      "accent2": { "$type": "color", "$value": "#FF9A3C", "$description": "второй акцент" }
     },
-    "bg": {
-      "primary":   { "$type": "color", "$value": "{color.palette.white}" },
-      "secondary": { "$type": "color", "$value": "{color.palette.gray-100}" },
-      "accent":    { "$type": "color", "$value": "{color.palette.brand-500}" }
+    "state": {
+      "$description": "Состояния ЭБУ: всегда вместе с формой и словом",
+      "stateSafe": { "$type": "color", "$value": "#4DA3FF", "$description": "БЕЗОПАСНО" },
+      "stateEdge": { "$type": "color", "$value": "#FFD23F", "$description": "НА ГРАНИ" },
+      "stateRisk": { "$type": "color", "$value": "#FF5A3C", "$description": "ДЕТОНАЦИЯ, красная зона тахометра" }
     },
-    "text": {
-      "primary":   { "$type": "color", "$value": "{color.palette.black}" },
-      "secondary": { "$type": "color", "$value": "{color.palette.gray-500}" },
-      "onAccent":  { "$type": "color", "$value": "{color.palette.white}" },
-      "error":     { "$type": "color", "$value": "{color.palette.red-500}" }
+    "tier": {
+      "$description": "Редкость: всегда вместе с формой и словом",
+      "tierCommon": { "$type": "color", "$value": "#9AA5A0" },
+      "tierRare":   { "$type": "color", "$value": "#3F7BFF" },
+      "tierEpic":   { "$type": "color", "$value": "#B36BFF" }
+    },
+    "scene": {
+      "$description": "Оттенки сцен: только глубина, не состояние",
+      "sky1":      { "$type": "color", "$value": "#0A110D" },
+      "sky2":      { "$type": "color", "$value": "#0D1712" },
+      "sky3":      { "$type": "color", "$value": "#121E18" },
+      "shade1":    { "$type": "color", "$value": "#16231C" },
+      "shade2":    { "$type": "color", "$value": "#2A3D33" },
+      "sand":      { "$type": "color", "$value": "#D8C48A" },
+      "moonLit":   { "$type": "color", "$value": "#E6F0DC" },
+      "moonDark":  { "$type": "color", "$value": "#16231C" },
+      "star":      { "$type": "color", "$value": "#E6F4EC" },
+      "sun":       { "$type": "color", "$value": "#FFF1C8" },
+      "lampLight": { "$type": "color", "$value": "#FFF3C4" },
+      "tailLight": { "$type": "color", "$value": "#FF3B30" },
+      "smoke":     { "$type": "color", "$value": "#AEBBB4" }
+    },
+    "character": {
+      "$description": "Наставник Рэй",
+      "mentorSkinShade": { "$type": "color", "$value": "#C99878" },
+      "mentorOveralls":  { "$type": "color", "$value": "#34405E" },
+      "mentorBeard":     { "$type": "color", "$value": "{color.scene.smoke}" },
+      "mentorCap":       { "$type": "color", "$value": "{color.ui.track}" }
+    },
+    "overlay": {
+      "$description": "Цвет-основа с прозрачностью (alpha)",
+      "dim":         { "$type": "color", "$value": "{color.ui.bg}",          "$extensions": { "alpha": 0.72 } },
+      "coachDim":    { "$type": "color", "$value": "{color.ui.bg}",          "$extensions": { "alpha": 0.5 } },
+      "riskBand":    { "$type": "color", "$value": "{color.state.stateRisk}", "$extensions": { "alpha": 0.28 } },
+      "lampSpot":    { "$type": "color", "$value": "{color.scene.lampLight}", "$extensions": { "alpha": 0.07 } },
+      "lampGlow":    { "$type": "color", "$value": "{color.ui.accent2}",     "$extensions": { "alpha": 0.08 } },
+      "lampGlint":   { "$type": "color", "$value": "{color.scene.lampLight}", "$extensions": { "alpha": 0.08 } },
+      "tireSmoke":   { "$type": "color", "$value": "{color.scene.smoke}",    "$extensions": { "alpha": 0.8 } },
+      "tireMark":    { "$type": "color", "$value": "{color.ui.bg}",          "$extensions": { "alpha": 0.6 } },
+      "tireMarkFar": { "$type": "color", "$value": "{color.ui.bg}",          "$extensions": { "alpha": 0.4 } },
+      "speedLine":   { "$type": "color", "$value": "{color.ui.text}",        "$extensions": { "alpha": 0.3 } }
     }
   }
 }

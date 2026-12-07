@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "screenWidth":     { "$type": "number", "$value": 1280, "$description": "FitViewport: сплеш, меню трассы, заезд" },
+    "screenHeight":    { "$type": "number", "$value": 720,  "$description": "высота для FitViewport и ExtendViewport" },
+    "buttonRadius":    { "$type": "number", "$value": 16,   "$description": "GButton: внешний контур" },
+    "buttonBorder":    { "$type": "number", "$value": 3,    "$description": "GButton: толщина рамки shade2" },
+    "fontSmall":       { "$type": "number", "$value": 26,   "$description": "Play Regular" },
+    "fontUi":          { "$type": "number", "$value": 34,   "$description": "Play Bold" },
+    "fontTitle":       { "$type": "number", "$value": 54,   "$description": "Play Bold" },
+    "hudFontBase":     { "$type": "number", "$value": 15,   "$description": "HUD-шрифт заезда, scale 1" }
+  }
+}

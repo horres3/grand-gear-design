@@ -1,4 +1,0 @@
-jdk:
-  - openjdk17
-install:
-  - ./gradlew :android:publishToMavenLocal -Pversion=$VERSION

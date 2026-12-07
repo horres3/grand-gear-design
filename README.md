@@ -1,64 +1,30 @@
 # Grand Gear Design
 
-Дизайн-система Grand Gear: токены и иконки для Android ([grand-gear](https://github.com/horres3/grand-gear)) и iOS ([grand-gear-ios](https://github.com/horres3/grand-gear-ios)).
+Токены дизайна Grand Gear: палитра V4 «Green Night» и размеры интерфейса. Один источник для Android ([grand-gear](https://github.com/horres3/grand-gear), libGDX) и iOS ([grand-gear-ios](https://github.com/horres3/grand-gear-ios), UIKit).
 
-Макеты живут в Figma:
-- [Grand Gear — Design System](https://www.figma.com/design/4AMCL0WQ6z67TBRMo6Vm1Q)
-- [Grand Gear — Mockups](https://www.figma.com/design/CQcqC06FbtCt0IzQZOv72o)
+Макеты в Figma:
+- [Grand Gear — Design System](https://www.figma.com/design/4AMCL0WQ6z67TBRMo6Vm1Q): палитра V4 переменными и свотчами
+- [Grand Gear — Mockups](https://www.figma.com/design/CQcqC06FbtCt0IzQZOv72o): экраны 1280×720, ландшафт
+
+Правила цветов (состояния ЭБУ только с формой и словом, `stateRisk` только для опасности и т. д.) описаны в [`grand-gear/docs/design/README.md`](https://github.com/horres3/grand-gear/blob/main/docs/design/README.md).
 
 ## Структура
 
-| Путь | Что там | Кто правит |
-|---|---|---|
-| `tokens/*.json` | Цвета, отступы, радиусы, размеры шрифтов (формат W3C Design Tokens) | Руками или Tokens Studio из Figma |
-| `icons/*.svg` | Иконки 24×24, имя `ic_<name>.svg` | Экспорт из Figma |
-| `android/` | Android-библиотека (Compose), `GGTokens.kt` и `res/drawable` генерятся | CI |
-| `Sources/GrandGearDesign/` | Swift Package, `GGTokens.swift` и `Assets.xcassets` генерятся | CI |
+| Путь | Что там |
+|---|---|
+| `tokens/color.json` | Цвета в формате W3C Design Tokens. Имя токена = имя в `Theme.kt` / `Theme.swift`. Группы: `ui`, `state`, `tier`, `scene`, `character`, `overlay` (цвет с прозрачностью в `$extensions.alpha`) |
+| `tokens/metrics.json` | Размер экрана, радиус и рамка `GButton`, размеры шрифта Play |
+| `generated/android/Palette.kt` | `object Palette` и `object UiMetrics`, пакет `com.grandgear.gg`, `com.badlogic.gdx.graphics.Color` |
+| `generated/ios/Palette.swift` | `enum Palette` и `enum UiMetrics`, `UIColor(hex:)` из приложения |
+| `scripts/build-tokens.mjs` | Генератор без зависимостей |
 
-Сгенерированные файлы руками не правим: CI перезапишет их при следующем пуше в `tokens/` или `icons/`.
+В сгенерированных файлах нет комментариев: оба репозитория приложений их запрещают.
 
-## Как обновить
+Списки и сцены (`skin`, `shiftLights`, `tagPaint`, `Theme.night` / `Theme.day`) и краска машин (`assets/cars/art/*.json`) пока остаются в приложениях.
 
-1. Поменять `tokens/*.json` или добавить SVG в `icons/`.
-2. Запушить в `main`. GitHub Actions соберёт Kotlin, Swift и drawables и закоммитит их.
-3. Поставить тег: `git tag v0.2.0 && git push --tags`.
-4. В приложениях поднять версию.
+## Как поменять цвет
 
-Локально: `npm install && npm run build`.
-
-## Подключение
-
-### Android (JitPack)
-
-```kotlin
-// settings.gradle.kts
-dependencyResolutionManagement {
-    repositories {
-        maven("https://jitpack.io")
-    }
-}
-
-// app/build.gradle.kts
-dependencies {
-    implementation("com.github.horres3:grand-gear-design:v0.1.0")
-}
-```
-
-```kotlin
-import com.grandgear.design.GGColor
-import com.grandgear.design.GGSpacing
-
-Box(Modifier.background(GGColor.bgAccent).padding(GGSpacing.l))
-Icon(painterResource(com.grandgear.design.R.drawable.ic_placeholder), null)
-```
-
-### iOS (Swift Package Manager)
-
-Xcode → File → Add Package Dependencies → `https://github.com/horres3/grand-gear-design`, правило `Up to Next Major: 0.1.0`.
-
-```swift
-import GrandGearDesign
-
-Text("Hello").foregroundStyle(GGColor.textPrimary).padding(GGSpacing.l)
-GGIcon.image("ic_placeholder")
-```
+1. Поправить `tokens/*.json` (и переменную в Figma).
+2. `npm run build`, закоммитить `tokens/` и `generated/` вместе. CI (`npm run check`) падает, если `generated/` устарел.
+3. Поставить тег `vX.Y.Z`.
+4. Перенести `generated/*` в приложения. Способ подключения в приложениях описан в PRD «Общая дизайн-система» (Confluence, Grand Gear).
