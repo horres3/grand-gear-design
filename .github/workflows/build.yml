@@ -1,0 +1,50 @@
+name: Build design tokens
+
+on:
+  push:
+    branches: [main]
+    paths: ["tokens/**", "icons/**", "scripts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add android/src Sources
+          git diff --cached --quiet || git commit -m "chore: regenerate tokens and icons"
+          git push
+
+  android:
+    needs: generate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: ./gradlew :android:assembleRelease
+
+  ios:
+    needs: generate
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: xcodebuild -scheme GrandGearDesign -destination 'generic/platform=iOS Simulator' build

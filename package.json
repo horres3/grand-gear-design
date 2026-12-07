@@ -1,0 +1,13 @@
+{
+  "name": "grand-gear-design",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "build": "npm run build:tokens && npm run build:icons"
+  },
+  "devDependencies": {
+    "svg2vectordrawable": "^2.9.1"
+  }
+}

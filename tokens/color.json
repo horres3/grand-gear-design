@@ -1,0 +1,25 @@
+{
+  "color": {
+    "palette": {
+      "black":     { "$type": "color", "$value": "#14171C" },
+      "white":     { "$type": "color", "$value": "#FFFFFF" },
+      "gray-100":  { "$type": "color", "$value": "#F2F3F5" },
+      "gray-500":  { "$type": "color", "$value": "#8A9099" },
+      "gray-900":  { "$type": "color", "$value": "#1F232A" },
+      "brand-500": { "$type": "color", "$value": "#FF6A00" },
+      "red-500":   { "$type": "color", "$value": "#E5383B" },
+      "green-500": { "$type": "color", "$value": "#2DB36F" }
+    },
+    "bg": {
+      "primary":   { "$type": "color", "$value": "{color.palette.white}" },
+      "secondary": { "$type": "color", "$value": "{color.palette.gray-100}" },
+      "accent":    { "$type": "color", "$value": "{color.palette.brand-500}" }
+    },
+    "text": {
+      "primary":   { "$type": "color", "$value": "{color.palette.black}" },
+      "secondary": { "$type": "color", "$value": "{color.palette.gray-500}" },
+      "onAccent":  { "$type": "color", "$value": "{color.palette.white}" },
+      "error":     { "$type": "color", "$value": "{color.palette.red-500}" }
+    }
+  }
+}
